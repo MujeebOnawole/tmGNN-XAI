@@ -110,6 +110,7 @@ python xai_multiproperty_comprehensive.py --mode mtl --top_k 5 --split test --cu
 | `xai.py` | Base perturbation-based explainability |
 | `xai_multiproperty.py` | Multi-property XAI analysis |
 | `xai_multiproperty_comprehensive.py` | Comprehensive XAI with scenario framework and design rules |
+| `run_ablation.py` | Inference-time ablation: METAL_COORD → SINGLE edge swap |
 
 ## Results
 
@@ -122,6 +123,29 @@ Results from training are stored in `Result_MTL/`:
 | `ensemble_summary.json` | Final test set ensemble metrics |
 | `xai_results_comp_test_set/` | XAI scenario analysis on held-out test set |
 | `xai_results/` | XAI analysis on full dataset |
+
+## Ablation Study: METAL_COORD Edge Type
+
+An inference-time ablation validates that the dedicated `METAL_COORD` edge type is critical. All coordination bond edges (type 3) are replaced with generic `SINGLE` edges (type 0) at inference — no retraining required.
+
+**Result**: Removing METAL_COORD edges degrades every property, with MAE increases from +115% to +2,520%:
+
+| Property | Baseline MAE | Ablated MAE | MAE Increase | R² Baseline | R² Ablated |
+|----------|-------------|-------------|-------------|-------------|------------|
+| HL_Gap | 0.0115 eV | 0.0383 eV | +232% | 0.778 | -0.905 |
+| HOMO_Energy | 0.0090 eV | 0.0379 eV | +321% | 0.950 | -0.264 |
+| LUMO_Energy | 0.0098 eV | 0.0483 eV | +392% | 0.936 | -0.253 |
+| Metal_q | 0.104 e | 0.275 e | +164% | 0.963 | 0.763 |
+| Dipole_M | 1.84 Debye | 3.94 Debye | +115% | 0.552 | -0.720 |
+| Polarizability | 20.2 a.u. | 529.2 a.u. | +2,520% | 0.956 | -12.643 |
+| avg_ml_dist | 0.052 A | 0.137 A | +164% | 0.798 | -0.227 |
+
+METAL_COORD edges constitute only 13.8% of all edges but encode essential coordination chemistry information. The catastrophic degradation (5/7 properties drop to negative R²) confirms the model has learned distinct message-passing functions for dative bonds.
+
+Run the ablation:
+```bash
+python run_ablation.py
+```
 
 ## Explainability (XAI)
 
