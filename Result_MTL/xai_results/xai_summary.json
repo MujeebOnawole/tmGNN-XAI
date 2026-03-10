@@ -1,0 +1,55 @@
+{
+  "n_samples": 100703,
+  "cv_threshold": 0.1,
+  "agreement_threshold": 0.7,
+  "top_k_for_display": 5,
+  "dual_criteria": {
+    "criterion_1": "\u226570% of ALL node attributions have expected direction",
+    "criterion_2": "Mean signed attribution has expected direction",
+    "logic": "EITHER criterion satisfies agreement"
+  },
+  "scenario_distribution": {
+    "HL_Gap": {
+      "A": 73531,
+      "C": 2523,
+      "B": 24079,
+      "D": 570
+    },
+    "HOMO_Energy": {
+      "A": 77032,
+      "C": 518,
+      "B": 23144,
+      "D": 9
+    },
+    "LUMO_Energy": {
+      "A": 77459,
+      "C": 7825,
+      "D": 478,
+      "B": 14941
+    },
+    "Metal_q": {
+      "A": 52690,
+      "C": 30938,
+      "B": 6097,
+      "D": 10978
+    },
+    "Dipole_M": {
+      "A": 50786,
+      "D": 7135,
+      "C": 28170,
+      "B": 14612
+    },
+    "Polarizability": {
+      "B": 49602,
+      "A": 49011,
+      "C": 814,
+      "D": 1276
+    },
+    "avg_ml_dist": {
+      "A": 75206,
+      "B": 25497,
+      "C": 0,
+      "D": 0
+    }
+  }
+}

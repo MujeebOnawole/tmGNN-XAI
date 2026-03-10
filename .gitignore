@@ -1,0 +1,54 @@
+# Raw data (large, available from tmQM source)
+raw_data/
+
+# Model checkpoints (for Zenodo)
+Result_MTL/cv_results/checkpoints/
+
+# HPC logs
+Result_MTL/slurm-*.error
+Result_MTL/slurm-*.output
+Result_MTL/hyper_results/
+slurm/
+
+# Web app (separate HuggingFace Spaces deployment)
+hf_space/
+
+# Satellite projects
+photosensitizer_screening/
+Iridium_application/
+redox_validation/
+H_L baseline result/
+
+# Manuscript and writing files
+generate_manuscript.py
+*.docx
+*.pdf
+writing_guide.txt
+PAPER_OUTLINE.md
+PROJECT_STATUS.md
+MTL_APPROACH.md
+TMC_DESIGNER_ROADMAP.md
+tmc_ref_page_*.png
+structure .png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Intermediate outputs
+output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
