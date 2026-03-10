@@ -14,10 +14,7 @@ import json
 import argparse
 import numpy as np
 import torch
-import torch.nn as nn
-import torch.nn.functional as F
 import torch.optim as optim
-from torch_geometric.nn import RGCNConv, global_mean_pool
 from torch_geometric.loader import DataLoader
 from sklearn.model_selection import KFold
 from datetime import datetime
@@ -32,86 +29,12 @@ except ImportError:
 
 from config import Configuration, get_config, TMC_PROPERTY_NAMES, TMC_PROPERTY_STATS, TMC_PROPERTY_WEIGHTS
 from loss import mtl_loss, masked_mse_loss, compute_per_property_mae
+from model import RGCNMetal
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 
-# ==============================================================================
-# Pure PyTorch Model (no pytorch_lightning)
-# ==============================================================================
-
-class RGCNMetalPure(nn.Module):
-    """
-    Pure PyTorch RGCN model for Transition Metal Complexes.
-
-    4 edge types: SINGLE, DOUBLE, TRIPLE, METAL_COORD
-    """
-
-    def __init__(
-        self,
-        node_feature_dim: int = 100,
-        hidden_dim: int = 128,
-        num_conv_layers: int = 3,
-        num_edge_types: int = 4,
-        dropout: float = 0.2,
-        num_properties: int = 1,
-    ):
-        super().__init__()
-
-        # Input projection
-        self.input_proj = nn.Sequential(
-            nn.Linear(node_feature_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Dropout(dropout)
-        )
-
-        # RGCN convolution layers
-        self.convs = nn.ModuleList()
-        self.norms = nn.ModuleList()
-
-        for _ in range(num_conv_layers):
-            self.convs.append(
-                RGCNConv(hidden_dim, hidden_dim, num_relations=num_edge_types, aggr='mean')
-            )
-            self.norms.append(nn.LayerNorm(hidden_dim))
-
-        self.dropout = nn.Dropout(dropout)
-
-        # Output head
-        self.output_head = nn.Sequential(
-            nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim // 2, num_properties)
-        )
-
-    def forward(self, data):
-        """Forward pass."""
-        x = data.x
-        edge_index = data.edge_index
-        # Use edge_type (1D indices), not edge_attr (2D one-hot)
-        edge_type = data.edge_type if hasattr(data, 'edge_type') and data.edge_type is not None else None
-        batch = data.batch
-
-        # Input projection
-        x = self.input_proj(x)
-
-        # Graph convolutions with residual connections
-        for conv, norm in zip(self.convs, self.norms):
-            x_res = x
-            x = conv(x, edge_index, edge_type)
-            x = norm(x)
-            x = F.relu(x)
-            x = self.dropout(x)
-            x = x + x_res  # Residual connection
-
-        # Global pooling
-        x = global_mean_pool(x, batch)
-
-        # Output
-        out = self.output_head(x)
-        return out
 
 
 # ==============================================================================
@@ -321,7 +244,7 @@ def objective(trial: Trial, config: Configuration, graphs, meta_df, device, node
         val_loader = DataLoader(val_graphs, batch_size=batch_size, shuffle=False)
 
         # Create model (use auto-detected node_feature_dim, not config)
-        model = RGCNMetalPure(
+        model = RGCNMetal(
             node_feature_dim=node_feature_dim,
             hidden_dim=hidden_dim,
             num_conv_layers=num_conv_layers,
