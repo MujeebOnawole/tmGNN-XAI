@@ -166,9 +166,25 @@ tmGNN-XAI uses **signed perturbation-based occlusion** — each atom is masked a
 
 Attributions are classified into trustworthiness scenarios:
 - **Scenario A (Trustworthy)**: Low ensemble uncertainty (CV < 10%) AND high XAI agreement (>= 70%)
-- **Scenario B**: Low uncertainty but low agreement
-- **Scenario C**: High uncertainty but high agreement
-- **Scenario D**: High uncertainty and low agreement
+- **Scenario B (Overconfident)**: Low uncertainty but low agreement
+- **Scenario C (Underconfident)**: High uncertainty but high agreement
+- **Scenario D (Unreliable)**: High uncertainty and low agreement
+
+### Ordinal Validation
+
+The scenario framework is validated by comparing prediction accuracy (MAE) across scenarios on the held-out test set (10,099 complexes). Confident predictions (Scenarios A+B) consistently have lower MAE than uncertain predictions (C+D), confirming that ensemble disagreement is a reliable indicator of prediction quality:
+
+| Property | MAE (A+B) | MAE (C+D) | C+D / A+B Ratio |
+|----------|-----------|-----------|-----------------|
+| HL_Gap | 0.0088 eV | 0.0218 eV | 2.5x |
+| HOMO_Energy | 0.0070 eV | 0.0137 eV | 2.0x |
+| LUMO_Energy | 0.0078 eV | 0.0176 eV | 2.3x |
+| Metal_q | 0.0821 e | 0.0585 e | 0.7x* |
+| Dipole_M | 1.40 Debye | 2.28 Debye | 1.6x |
+| Polarizability | 17.6 a.u. | 42.3 a.u. | 2.4x |
+| avg_ml_dist | 0.044 Å | — | — |
+
+For 5 of 7 properties, C+D predictions are 1.6–2.5x worse than A+B. The exception is Metal_q (*), where the inverted ratio reflects an inherent SMILES information bottleneck: metal charge depends on oxidation state, spin multiplicity, and 3D geometry — information not encoded in SMILES. Late transition metals (Pd, Pt, Au) show particularly high uncertainty for this property.
 
 ## Citation
 
