@@ -164,11 +164,18 @@ python run_ablation.py
 
 tmGNN-XAI uses **signed perturbation-based occlusion** — each atom is masked and the change in prediction is measured. This provides causal (not correlational) attribution.
 
-Attributions are classified into trustworthiness scenarios:
-- **Scenario A (Trustworthy)**: Low ensemble uncertainty (CV < 10%) AND high XAI agreement (>= 70%)
-- **Scenario B (Overconfident)**: Low uncertainty but low agreement
-- **Scenario C (Underconfident)**: High uncertainty but high agreement
-- **Scenario D (Unreliable)**: High uncertainty and low agreement
+### Prediction–Explanation Agreement
+
+A key concept is **agreement** between the prediction and its explanation. If a complex is predicted to have a property value above the dataset mean, we expect the atom-level attributions to contain predominantly positive contributions — atoms that justify *why* the prediction is high. Conversely, a below-mean prediction should be supported by predominantly negative attributions. When the explanation aligns with the prediction direction, the model is internally consistent: it not only makes a prediction but can justify it. This is quantified via dual criteria — either ≥70% of all node attributions have the expected sign direction, or the mean signed attribution has the expected direction.
+
+### Trustworthiness Scenarios
+
+Predictions are classified into four scenarios based on two axes — **ensemble consensus** (low CV = models agree on the value) and **prediction–explanation agreement** (attributions justify the prediction direction):
+
+- **Scenario A (Trustworthy)**: Low uncertainty (CV < 10%) AND high agreement — the ensemble agrees and the explanation is consistent
+- **Scenario B (Overconfident)**: Low uncertainty but low agreement — models agree on a value but the explanation does not support it
+- **Scenario C (Underconfident)**: High uncertainty but high agreement — models disagree but individual explanations are internally consistent
+- **Scenario D (Unreliable)**: High uncertainty and low agreement — neither the prediction nor the explanation is reliable
 
 ### Ordinal Validation
 
