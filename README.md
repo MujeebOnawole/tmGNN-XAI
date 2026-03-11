@@ -121,8 +121,7 @@ Results from training are stored in `Result_MTL/`:
 | `best_hyperparameters.json` | Optuna-optimized hyperparameters |
 | `cv_summary.json` | Cross-validation statistics (3x5 CV) |
 | `ensemble_summary.json` | Final test set ensemble metrics |
-| `xai_results_comp_test_set/` | XAI scenario analysis on held-out test set |
-| `xai_results/` | XAI analysis on full dataset |
+| `xai_results_comprehensive/` | XAI scenario analysis on held-out test set (best-per-fold model selection, matching web app ensemble) |
 
 ## Ablation Study: METAL_COORD Edge Type
 

@@ -1,0 +1,601 @@
+{
+  "ensemble_mode": true,
+  "n_models": 5,
+  "cv_threshold": 0.1,
+  "agreement_threshold": 0.7,
+  "n_samples": 10099,
+  "analyze_all": false,
+  "properties": [
+    "HL_Gap",
+    "HOMO_Energy",
+    "LUMO_Energy",
+    "Metal_q",
+    "Dipole_M",
+    "Polarizability",
+    "avg_ml_dist"
+  ],
+  "property_means_used": {
+    "HL_Gap": 0.109,
+    "HOMO_Energy": -0.1978,
+    "LUMO_Energy": -0.0888,
+    "Metal_q": 0.1522,
+    "Dipole_M": 5.8104,
+    "Polarizability": 390.9919,
+    "avg_ml_dist": 2.6902
+  },
+  "scenario_distribution": {
+    "HL_Gap": {
+      "A": 7282,
+      "B": 2451,
+      "D": 82,
+      "C": 284
+    },
+    "HOMO_Energy": {
+      "A": 7745,
+      "C": 70,
+      "B": 2284
+    },
+    "LUMO_Energy": {
+      "A": 7554,
+      "C": 977,
+      "D": 81,
+      "B": 1487
+    },
+    "Metal_q": {
+      "A": 5042,
+      "C": 3330,
+      "B": 599,
+      "D": 1128
+    },
+    "Dipole_M": {
+      "C": 3173,
+      "D": 850,
+      "A": 4682,
+      "B": 1394
+    },
+    "Polarizability": {
+      "A": 4858,
+      "B": 4968,
+      "D": 161,
+      "C": 112
+    },
+    "avg_ml_dist": {
+      "A": 7564,
+      "B": 2535
+    }
+  },
+  "aggregated_design_rules": {
+    "HL_Gap": {
+      "metal_ranking": [
+        {
+          "metal": "Hf",
+          "prediction": 0.13167137935243803,
+          "metal_attr_sum": 0.02102650213858177,
+          "scenario_A_pct": 91.37931034482759,
+          "count": 58
+        },
+        {
+          "metal": "Ag",
+          "prediction": 0.13181490280355015,
+          "metal_attr_sum": 0.022458007958318506,
+          "scenario_A_pct": 86.9047619047619,
+          "count": 168
+        },
+        {
+          "metal": "Cd",
+          "prediction": 0.1262758187498107,
+          "metal_attr_sum": 0.007564602679375446,
+          "scenario_A_pct": 86.06060606060606,
+          "count": 165
+        },
+        {
+          "metal": "Y",
+          "prediction": 0.1280312622527042,
+          "metal_attr_sum": 0.02510213623025331,
+          "scenario_A_pct": 84.33734939759036,
+          "count": 83
+        },
+        {
+          "metal": "Au",
+          "prediction": 0.12932370590395012,
+          "metal_attr_sum": 0.024351212139402282,
+          "scenario_A_pct": 83.69829683698296,
+          "count": 411
+        },
+        {
+          "metal": "Zr",
+          "prediction": 0.12099914946628891,
+          "metal_attr_sum": 0.02202301870548088,
+          "scenario_A_pct": 80.1526717557252,
+          "count": 262
+        },
+        {
+          "metal": "Zn",
+          "prediction": 0.12128868530147728,
+          "metal_attr_sum": -0.0006204571601346875,
+          "scenario_A_pct": 78.15602836879432,
+          "count": 705
+        },
+        {
+          "metal": "Pt",
+          "prediction": 0.11576201264336515,
+          "metal_attr_sum": 0.009998334192554763,
+          "scenario_A_pct": 77.60814249363868,
+          "count": 786
+        },
+        {
+          "metal": "Mn",
+          "prediction": 0.09712388092335665,
+          "metal_attr_sum": -1.9947752215952244e-05,
+          "scenario_A_pct": 76.88679245283019,
+          "count": 212
+        },
+        {
+          "metal": "Rh",
+          "prediction": 0.11331446056262912,
+          "metal_attr_sum": 0.009045501796650552,
+          "scenario_A_pct": 76.40186915887851,
+          "count": 428
+        }
+      ],
+      "unit": "eV"
+    },
+    "HOMO_Energy": {
+      "metal_ranking": [
+        {
+          "metal": "La",
+          "prediction": -0.2289829426086866,
+          "metal_attr_sum": -0.026265029723827656,
+          "scenario_A_pct": 92.3076923076923,
+          "count": 13
+        },
+        {
+          "metal": "Co",
+          "prediction": -0.20820280996748822,
+          "metal_attr_sum": -0.015563914326229536,
+          "scenario_A_pct": 89.88439306358381,
+          "count": 346
+        },
+        {
+          "metal": "Mn",
+          "prediction": -0.2025112389314498,
+          "metal_attr_sum": -0.010638985642284717,
+          "scenario_A_pct": 87.73584905660377,
+          "count": 212
+        },
+        {
+          "metal": "V",
+          "prediction": -0.17398419957055222,
+          "metal_attr_sum": 0.03441196213737666,
+          "scenario_A_pct": 87.05035971223022,
+          "count": 139
+        },
+        {
+          "metal": "Cu",
+          "prediction": -0.20832603295672347,
+          "metal_attr_sum": -0.038793323476883496,
+          "scenario_A_pct": 86.36363636363636,
+          "count": 352
+        },
+        {
+          "metal": "Ir",
+          "prediction": -0.20359557852783103,
+          "metal_attr_sum": -0.022965655206365787,
+          "scenario_A_pct": 85.74468085106383,
+          "count": 470
+        },
+        {
+          "metal": "Fe",
+          "prediction": -0.18508487531528026,
+          "metal_attr_sum": 0.00034005813079305213,
+          "scenario_A_pct": 85.14851485148515,
+          "count": 505
+        },
+        {
+          "metal": "Os",
+          "prediction": -0.19979791200106464,
+          "metal_attr_sum": -0.018823617902713093,
+          "scenario_A_pct": 84.55284552845528,
+          "count": 123
+        },
+        {
+          "metal": "Ru",
+          "prediction": -0.2032554837985842,
+          "metal_attr_sum": -0.024395381719989923,
+          "scenario_A_pct": 84.2511013215859,
+          "count": 908
+        },
+        {
+          "metal": "Re",
+          "prediction": -0.20396105934967204,
+          "metal_attr_sum": -0.013263182327298834,
+          "scenario_A_pct": 84.15841584158416,
+          "count": 404
+        }
+      ],
+      "unit": "eV"
+    },
+    "LUMO_Energy": {
+      "metal_ranking": [
+        {
+          "metal": "Ru",
+          "prediction": -0.09720656863133739,
+          "metal_attr_sum": -0.01030995645498783,
+          "scenario_A_pct": 84.69162995594714,
+          "count": 908
+        },
+        {
+          "metal": "Ag",
+          "prediction": -0.09840669222397819,
+          "metal_attr_sum": -0.02973910015342491,
+          "scenario_A_pct": 84.52380952380952,
+          "count": 168
+        },
+        {
+          "metal": "Ir",
+          "prediction": -0.08864308248764459,
+          "metal_attr_sum": -0.0039936468005180355,
+          "scenario_A_pct": 84.46808510638297,
+          "count": 470
+        },
+        {
+          "metal": "Rh",
+          "prediction": -0.0890340931212016,
+          "metal_attr_sum": -0.010916973638269946,
+          "scenario_A_pct": 82.00934579439253,
+          "count": 428
+        },
+        {
+          "metal": "Cu",
+          "prediction": -0.1011206889710262,
+          "metal_attr_sum": -0.025902785604226996,
+          "scenario_A_pct": 80.39772727272727,
+          "count": 352
+        },
+        {
+          "metal": "Cr",
+          "prediction": -0.07582449121857245,
+          "metal_attr_sum": 0.011403273261499172,
+          "scenario_A_pct": 80.3921568627451,
+          "count": 204
+        },
+        {
+          "metal": "Pd",
+          "prediction": -0.0875300482951892,
+          "metal_attr_sum": -0.0018014792694920731,
+          "scenario_A_pct": 79.2694965449161,
+          "count": 1013
+        },
+        {
+          "metal": "Ti",
+          "prediction": -0.08077502303169506,
+          "metal_attr_sum": 0.019080775333153215,
+          "scenario_A_pct": 77.38853503184713,
+          "count": 314
+        },
+        {
+          "metal": "Os",
+          "prediction": -0.10023533427951539,
+          "metal_attr_sum": -0.004429061420080139,
+          "scenario_A_pct": 76.42276422764228,
+          "count": 123
+        },
+        {
+          "metal": "Ta",
+          "prediction": -0.08099313523620368,
+          "metal_attr_sum": 0.007723170916239421,
+          "scenario_A_pct": 76.0,
+          "count": 75
+        }
+      ],
+      "unit": "eV"
+    },
+    "Metal_q": {
+      "metal_ranking": [
+        {
+          "metal": "La",
+          "prediction": 1.4775418960131133,
+          "metal_attr_sum": 0.6235044185931866,
+          "scenario_A_pct": 100.0,
+          "count": 13
+        },
+        {
+          "metal": "Hf",
+          "prediction": 1.4604710176073272,
+          "metal_attr_sum": 0.7262322409399624,
+          "scenario_A_pct": 94.82758620689656,
+          "count": 58
+        },
+        {
+          "metal": "Y",
+          "prediction": 1.558224563857159,
+          "metal_attr_sum": 0.6298249582928347,
+          "scenario_A_pct": 91.56626506024097,
+          "count": 83
+        },
+        {
+          "metal": "Zr",
+          "prediction": 1.114888812180694,
+          "metal_attr_sum": 0.630375209086724,
+          "scenario_A_pct": 90.83969465648855,
+          "count": 262
+        },
+        {
+          "metal": "Zn",
+          "prediction": 0.9854431015379885,
+          "metal_attr_sum": 0.22159007935659258,
+          "scenario_A_pct": 90.0709219858156,
+          "count": 705
+        },
+        {
+          "metal": "Cd",
+          "prediction": 0.9571297952623078,
+          "metal_attr_sum": 0.23681567509969076,
+          "scenario_A_pct": 88.48484848484848,
+          "count": 165
+        },
+        {
+          "metal": "Cr",
+          "prediction": -1.3156174353926497,
+          "metal_attr_sum": -0.4204669919449325,
+          "scenario_A_pct": 80.88235294117646,
+          "count": 204
+        },
+        {
+          "metal": "Sc",
+          "prediction": 1.1441058212138238,
+          "metal_attr_sum": 0.400410718106209,
+          "scenario_A_pct": 80.85106382978724,
+          "count": 47
+        },
+        {
+          "metal": "Ta",
+          "prediction": 1.0804718889296054,
+          "metal_attr_sum": 0.42511781136194865,
+          "scenario_A_pct": 80.0,
+          "count": 75
+        },
+        {
+          "metal": "Mn",
+          "prediction": -0.28188399598002434,
+          "metal_attr_sum": -0.11492400040041725,
+          "scenario_A_pct": 78.30188679245283,
+          "count": 212
+        }
+      ],
+      "unit": "e"
+    },
+    "Dipole_M": {
+      "metal_ranking": [
+        {
+          "metal": "Au",
+          "prediction": 7.602006428070602,
+          "metal_attr_sum": 1.802001149985042,
+          "scenario_A_pct": 65.93673965936739,
+          "count": 411
+        },
+        {
+          "metal": "Re",
+          "prediction": 7.211324533613602,
+          "metal_attr_sum": 0.7460471332663356,
+          "scenario_A_pct": 59.65346534653465,
+          "count": 404
+        },
+        {
+          "metal": "Mn",
+          "prediction": 5.652859257077271,
+          "metal_attr_sum": -0.4585968846420072,
+          "scenario_A_pct": 55.660377358490564,
+          "count": 212
+        },
+        {
+          "metal": "Ir",
+          "prediction": 5.394938294430997,
+          "metal_attr_sum": -0.9231271632174228,
+          "scenario_A_pct": 53.40425531914894,
+          "count": 470
+        },
+        {
+          "metal": "Mo",
+          "prediction": 6.32141202210764,
+          "metal_attr_sum": 0.7256856460595932,
+          "scenario_A_pct": 52.97157622739018,
+          "count": 387
+        },
+        {
+          "metal": "Cu",
+          "prediction": 5.657013211399317,
+          "metal_attr_sum": -0.03751738369464874,
+          "scenario_A_pct": 51.70454545454545,
+          "count": 352
+        },
+        {
+          "metal": "Pt",
+          "prediction": 6.695736575445146,
+          "metal_attr_sum": 0.03615508052228971,
+          "scenario_A_pct": 50.5089058524173,
+          "count": 786
+        },
+        {
+          "metal": "Ru",
+          "prediction": 5.622834618133595,
+          "metal_attr_sum": -0.6072273071904539,
+          "scenario_A_pct": 50.440528634361236,
+          "count": 908
+        },
+        {
+          "metal": "Zn",
+          "prediction": 6.884588264848324,
+          "metal_attr_sum": 1.242513277513761,
+          "scenario_A_pct": 48.794326241134755,
+          "count": 705
+        },
+        {
+          "metal": "W",
+          "prediction": 6.178254756229317,
+          "metal_attr_sum": 0.19988457361857095,
+          "scenario_A_pct": 47.97507788161994,
+          "count": 321
+        }
+      ],
+      "unit": "Debye"
+    },
+    "Polarizability": {
+      "metal_ranking": [
+        {
+          "metal": "Tc",
+          "prediction": 441.11923059923896,
+          "metal_attr_sum": 25.395838770373114,
+          "scenario_A_pct": 65.51724137931035,
+          "count": 29
+        },
+        {
+          "metal": "Mn",
+          "prediction": 317.94498047738705,
+          "metal_attr_sum": -5.023291749774285,
+          "scenario_A_pct": 64.15094339622641,
+          "count": 212
+        },
+        {
+          "metal": "V",
+          "prediction": 319.18959111275433,
+          "metal_attr_sum": -9.205749841045133,
+          "scenario_A_pct": 58.992805755395686,
+          "count": 139
+        },
+        {
+          "metal": "Pt",
+          "prediction": 373.71363386003725,
+          "metal_attr_sum": -21.159992567455497,
+          "scenario_A_pct": 57.37913486005089,
+          "count": 786
+        },
+        {
+          "metal": "Cr",
+          "prediction": 322.6794756721048,
+          "metal_attr_sum": 14.94032511991613,
+          "scenario_A_pct": 56.372549019607845,
+          "count": 204
+        },
+        {
+          "metal": "Os",
+          "prediction": 498.3454756077712,
+          "metal_attr_sum": 19.960985013139926,
+          "scenario_A_pct": 54.47154471544715,
+          "count": 123
+        },
+        {
+          "metal": "Co",
+          "prediction": 348.66766242760457,
+          "metal_attr_sum": 5.8005122807673635,
+          "scenario_A_pct": 53.46820809248555,
+          "count": 346
+        },
+        {
+          "metal": "Re",
+          "prediction": 374.84325871609224,
+          "metal_attr_sum": 18.503352590126568,
+          "scenario_A_pct": 52.97029702970297,
+          "count": 404
+        },
+        {
+          "metal": "Fe",
+          "prediction": 381.6111410915261,
+          "metal_attr_sum": -11.569176173446202,
+          "scenario_A_pct": 52.87128712871287,
+          "count": 505
+        },
+        {
+          "metal": "Au",
+          "prediction": 364.69733260031745,
+          "metal_attr_sum": -88.16808493584031,
+          "scenario_A_pct": 52.798053527980535,
+          "count": 411
+        }
+      ],
+      "unit": "a.u."
+    },
+    "avg_ml_dist": {
+      "metal_ranking": [
+        {
+          "metal": "Ag",
+          "prediction": 2.8595584460667203,
+          "metal_attr_sum": 0.15349580844243368,
+          "scenario_A_pct": 94.04761904761905,
+          "count": 168
+        },
+        {
+          "metal": "La",
+          "prediction": 2.785694324053251,
+          "metal_attr_sum": 0.09093961348900428,
+          "scenario_A_pct": 92.3076923076923,
+          "count": 13
+        },
+        {
+          "metal": "Sc",
+          "prediction": 2.740395190867972,
+          "metal_attr_sum": 0.0737871565717332,
+          "scenario_A_pct": 89.36170212765957,
+          "count": 47
+        },
+        {
+          "metal": "Au",
+          "prediction": 2.8363012612011023,
+          "metal_attr_sum": 0.12370097666181207,
+          "scenario_A_pct": 89.29440389294403,
+          "count": 411
+        },
+        {
+          "metal": "Hg",
+          "prediction": 2.8387634774734236,
+          "metal_attr_sum": 0.12870829886403576,
+          "scenario_A_pct": 88.79310344827586,
+          "count": 116
+        },
+        {
+          "metal": "Cd",
+          "prediction": 2.8066761103543367,
+          "metal_attr_sum": 0.10561209880944454,
+          "scenario_A_pct": 87.87878787878788,
+          "count": 165
+        },
+        {
+          "metal": "Y",
+          "prediction": 2.8081049114824777,
+          "metal_attr_sum": 0.07591723821249353,
+          "scenario_A_pct": 86.74698795180723,
+          "count": 83
+        },
+        {
+          "metal": "V",
+          "prediction": 2.50882337247725,
+          "metal_attr_sum": -0.009936734069165567,
+          "scenario_A_pct": 84.1726618705036,
+          "count": 139
+        },
+        {
+          "metal": "Pd",
+          "prediction": 2.765670276464856,
+          "metal_attr_sum": 0.08247675570895617,
+          "scenario_A_pct": 84.106614017769,
+          "count": 1013
+        },
+        {
+          "metal": "Rh",
+          "prediction": 2.7217215277324214,
+          "metal_attr_sum": 0.04991665009026215,
+          "scenario_A_pct": 80.8411214953271,
+          "count": 428
+        }
+      ],
+      "unit": "Angstrom"
+    }
+  },
+  "HL_Gap_scenario_A_pct": 72.1061491236756,
+  "HOMO_Energy_scenario_A_pct": 76.69076146153084,
+  "LUMO_Energy_scenario_A_pct": 74.79948509753441,
+  "Metal_q_scenario_A_pct": 49.92573522130904,
+  "Dipole_M_scenario_A_pct": 46.361025844142986,
+  "Polarizability_scenario_A_pct": 48.1037726507575,
+  "avg_ml_dist_scenario_A_pct": 74.89850480245569
+}

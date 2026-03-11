@@ -84,7 +84,11 @@ TOP_K_NODES = 5
 
 def load_ensemble_models(checkpoints_dir, config, hp, device, node_feature_dim, top_k=5):
     """
-    Load top-k models for ensemble.
+    Load ensemble models using best-per-fold selection.
+
+    Selects one model per fold (the best across all repeats for that fold).
+    This ensures maximum diversity in training splits, matching the web app
+    ensemble strategy. Falls back to top-k by MAE if fold info unavailable.
 
     Returns:
         models: List of models (all for prediction)
@@ -95,17 +99,36 @@ def load_ensemble_models(checkpoints_dir, config, hp, device, node_feature_dim, 
     if not ckpt_files:
         raise FileNotFoundError(f"No checkpoints in {checkpoints_dir}")
 
-    # Sort by validation MAE (best first)
     checkpoints = []
     for f in ckpt_files:
         ckpt = torch.load(f, map_location='cpu')
         mae = ckpt.get('val_mae', float('inf'))
-        checkpoints.append((f, mae, ckpt))
+        basename = os.path.basename(f)
+        fold = None
+        if '_fold' in basename:
+            try:
+                fold = int(basename.split('_fold')[1].split('_')[0])
+            except (ValueError, IndexError):
+                pass
+        checkpoints.append((f, mae, ckpt, fold))
 
-    checkpoints.sort(key=lambda x: x[1])
-    top_checkpoints = checkpoints[:top_k]
+    # Best-per-fold: one model per fold, best MAE wins
+    fold_best = {}
+    for f, mae, ckpt, fold in checkpoints:
+        if fold is not None:
+            if fold not in fold_best or mae < fold_best[fold][1]:
+                fold_best[fold] = (f, mae, ckpt, fold)
 
-    logger.info(f"Loading top {len(top_checkpoints)} models:")
+    if len(fold_best) >= top_k:
+        selected = sorted(fold_best.values(), key=lambda x: x[1])[:top_k]
+        logger.info(f"Best-per-fold selection ({len(selected)} models, one per fold):")
+    else:
+        checkpoints.sort(key=lambda x: x[1])
+        selected = checkpoints[:top_k]
+        logger.info(f"Fallback: top {len(selected)} models by MAE:")
+
+    top_checkpoints = [(f, mae, ckpt) for f, mae, ckpt, _ in selected]
+
     for f, mae, _ in top_checkpoints:
         logger.info(f"  {os.path.basename(f)}: MAE = {mae:.4f}")
 
