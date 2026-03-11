@@ -27,6 +27,20 @@ SMILES --> Graph Construction --> RGCN (4 edge types) --> Shared layers --> 7 Ta
 
 The RGCN uses relation-specific weight matrices for each edge type, allowing the model to learn distinct message-passing functions for covalent bonds versus coordination bonds.
 
+## Ensemble Strategy
+
+The production ensemble uses **best-per-fold selection** from a 3-repeat x 5-fold cross-validation (15 models total). One model is selected per fold — the best across all repeats for that fold — yielding 5 models that each saw a different 80% of the training data. This maximizes diversity in training splits, ensuring the ensemble captures different regions of chemical space rather than converging on the same patterns.
+
+| Model | Repeat | Fold | Val MAE |
+|-------|--------|------|---------|
+| repeat0_fold0_best.pt | 0 | 0 | 0.009617 |
+| repeat1_fold1_best.pt | 1 | 1 | 0.009733 |
+| repeat1_fold2_best.pt | 1 | 2 | 0.009732 |
+| repeat1_fold4_best.pt | 1 | 4 | 0.009381 |
+| repeat2_fold3_best.pt | 2 | 3 | 0.009464 |
+
+All 5 folds and all 3 repeats are represented. The same ensemble is used for the web application, XAI analysis, and all reported test metrics.
+
 ## Target Properties
 
 | Property | Description | Unit | Test MAE | Test R² |
