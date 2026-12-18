@@ -6,7 +6,7 @@
   "pct_metal_coord": 13.8,
   "per_property": {
     "HL_Gap": {
-      "unit": "eV",
+      "unit": "Ha",
       "mae_baseline": 0.011527,
       "mae_ablated": 0.038284,
       "delta_mae": 0.026757,
@@ -16,7 +16,7 @@
       "delta_r2": -1.6824
     },
     "HOMO_Energy": {
-      "unit": "eV",
+      "unit": "Ha",
       "mae_baseline": 0.008988,
       "mae_ablated": 0.037857,
       "delta_mae": 0.028869,
@@ -26,7 +26,7 @@
       "delta_r2": -1.2136
     },
     "LUMO_Energy": {
-      "unit": "eV",
+      "unit": "Ha",
       "mae_baseline": 0.009825,
       "mae_ablated": 0.048307,
       "delta_mae": 0.038482,

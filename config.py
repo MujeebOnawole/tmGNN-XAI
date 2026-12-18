@@ -122,13 +122,13 @@ NUM_EDGE_TYPES = 4
 # =============================================================================
 
 # Available properties in tmQM_y.csv:
-# - Electronic_E: Electronic energy (eV)
-# - Dispersion_E: Dispersion energy (eV)
+# - Electronic_E: Electronic energy (Ha)
+# - Dispersion_E: Dispersion energy (Ha)
 # - Dipole_M: Dipole moment (Debye)
 # - Metal_q: Metal natural charge
-# - HL_Gap: HOMO-LUMO gap (eV) - PRIMARY TARGET for benchmarking
-# - HOMO_Energy: HOMO energy (eV)
-# - LUMO_Energy: LUMO energy (eV)
+# - HL_Gap: HOMO-LUMO gap (Ha) - PRIMARY TARGET for benchmarking
+# - HOMO_Energy: HOMO energy (Ha)
+# - LUMO_Energy: LUMO energy (Ha)
 # - Polarizability: Molecular polarizability
 # - avg_ml_dist: Average metal-ligand distance (Å) - from XYZ files
 
@@ -139,9 +139,9 @@ NUM_EDGE_TYPES = 4
 # Property order is FIXED - must match training order
 # Order: [HL_Gap, HOMO_Energy, LUMO_Energy, Metal_q, Dipole_M, Polarizability, avg_ml_dist]
 TMC_PROPERTY_NAMES_MTL = [
-    'HL_Gap',         # 0: HOMO-LUMO gap (eV) - PRIMARY
-    'HOMO_Energy',    # 1: HOMO energy (eV)
-    'LUMO_Energy',    # 2: LUMO energy (eV)
+    'HL_Gap',         # 0: HOMO-LUMO gap (Ha) - PRIMARY
+    'HOMO_Energy',    # 1: HOMO energy (Ha)
+    'LUMO_Energy',    # 2: LUMO energy (Ha)
     'Metal_q',        # 3: Metal natural charge (e)
     'Dipole_M',       # 4: Dipole moment (Debye)
     'Polarizability', # 5: Molecular polarizability (a.u.)
@@ -182,9 +182,9 @@ TMC_PROPERTY_WEIGHTS = {
 # Z-score normalization statistics (from tmQM dataset)
 # These are used to normalize targets during training
 TMC_PROPERTY_STATS = {
-    'HL_Gap': {'mean': 0.1090, 'std': 0.0333, 'unit': 'eV'},
-    'HOMO_Energy': {'mean': -0.1978, 'std': 0.0537, 'unit': 'eV'},
-    'LUMO_Energy': {'mean': -0.0888, 'std': 0.0544, 'unit': 'eV'},
+    'HL_Gap': {'mean': 0.1090, 'std': 0.0333, 'unit': 'Ha'},
+    'HOMO_Energy': {'mean': -0.1978, 'std': 0.0537, 'unit': 'Ha'},
+    'LUMO_Energy': {'mean': -0.0888, 'std': 0.0544, 'unit': 'Ha'},
     'Metal_q': {'mean': 0.1522, 'std': 0.7828, 'unit': 'e'},
     'Dipole_M': {'mean': 5.8104, 'std': 3.8775, 'unit': 'Debye'},
     'Polarizability': {'mean': 390.9919, 'std': 145.7640, 'unit': 'a.u.'},

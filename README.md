@@ -43,6 +43,8 @@ All 5 folds and all 3 repeats are represented. The same ensemble is used for the
 
 ### Released checkpoints
 
+The checkpoints are archived on Zenodo (https://zenodo.org/records/20117103, all 15 cross-validation checkpoints, the tmQM inputs and the ablation tasks), because GitHub does not accept files of this size. The repository holds the code, the five selected checkpoints in the table below have the same MD5 checksums as the corresponding Zenodo files, and the web application is hosted at https://huggingface.co/spaces/catenate/tmc-xai-predictor.
+
 The web application loads the five checkpoints above from its `models/` folder (listed in `best_models.json`). They are the checkpoints saved by `stat_val.py` for the cross-validation run in `Result_MTL/cv_results/checkpoints/`, copied without modification. MD5 checksums:
 
 | File | MD5 |
@@ -168,9 +170,9 @@ An inference-time ablation validates that the dedicated `METAL_COORD` edge type 
 
 | Property | Baseline MAE | Ablated MAE | MAE Increase | R² Baseline | R² Ablated |
 |----------|-------------|-------------|-------------|-------------|------------|
-| HL_Gap | 0.0115 eV | 0.0383 eV | +232% | 0.778 | -0.905 |
-| HOMO_Energy | 0.0090 eV | 0.0379 eV | +321% | 0.950 | -0.264 |
-| LUMO_Energy | 0.0098 eV | 0.0483 eV | +392% | 0.936 | -0.253 |
+| HL_Gap | 0.0115 Ha | 0.0383 Ha | +232% | 0.778 | -0.905 |
+| HOMO_Energy | 0.0090 Ha | 0.0379 Ha | +321% | 0.950 | -0.264 |
+| LUMO_Energy | 0.0098 Ha | 0.0483 Ha | +392% | 0.936 | -0.253 |
 | Metal_q | 0.104 e | 0.275 e | +164% | 0.963 | 0.763 |
 | Dipole_M | 1.84 Debye | 3.94 Debye | +115% | 0.552 | -0.720 |
 | Polarizability | 20.2 a.u. | 529.2 a.u. | +2,520% | 0.956 | -12.643 |
@@ -206,9 +208,9 @@ The scenario framework is validated by comparing prediction accuracy (MAE) acros
 
 | Property | MAE (A+B) | MAE (C+D) | C+D / A+B Ratio |
 |----------|-----------|-----------|-----------------|
-| HL_Gap | 0.0088 eV | 0.0218 eV | 2.5x |
-| HOMO_Energy | 0.0070 eV | 0.0137 eV | 2.0x |
-| LUMO_Energy | 0.0078 eV | 0.0176 eV | 2.3x |
+| HL_Gap | 0.0088 Ha | 0.0218 Ha | 2.5x |
+| HOMO_Energy | 0.0070 Ha | 0.0137 Ha | 2.0x |
+| LUMO_Energy | 0.0078 Ha | 0.0176 Ha | 2.3x |
 | Metal_q | 0.0821 e | 0.0585 e | 0.7x* |
 | Dipole_M | 1.40 Debye | 2.28 Debye | 1.6x |
 | Polarizability | 17.6 a.u. | 42.3 a.u. | 2.4x |
