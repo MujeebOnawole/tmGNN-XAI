@@ -41,21 +41,44 @@ The production ensemble uses **best-per-fold selection** from a 3-repeat x 5-fol
 
 All 5 folds and all 3 repeats are represented. The same ensemble is used for the web application, XAI analysis, and all reported test metrics.
 
+### Released checkpoints
+
+The web application loads the five checkpoints above from its `models/` folder (listed in `best_models.json`). They are the checkpoints saved by `stat_val.py` for the cross-validation run in `Result_MTL/cv_results/checkpoints/`, copied without modification. MD5 checksums:
+
+| File | MD5 |
+|------|-----|
+| `repeat0_fold0_best.pt` | `e812549a8398b7847b34870f620080ad` |
+| `repeat1_fold1_best.pt` | `87a5b3dfe96bc548d3b02fc150740203` |
+| `repeat1_fold2_best.pt` | `f98460bfb3e80c25fc15e3817e25b433` |
+| `repeat1_fold4_best.pt` | `e40ba0167ce943d3e4d6aeaf29cfd6cc` |
+| `repeat2_fold3_best.pt` | `d04b263577d0566a898ee3dc142b40f4` |
+
 ## Target Properties
 
-| Property | Description | Unit | Test MAE | Test R² |
+| Property | Description | Unit | Test MAE (ensemble) | Test R² (ensemble) |
 |----------|-------------|------|----------|---------|
-| HL_Gap | HOMO-LUMO gap | eV | 0.0093 | 0.838 |
-| HOMO_Energy | Highest occupied MO | eV | 0.0074 | 0.964 |
-| LUMO_Energy | Lowest unoccupied MO | eV | 0.0084 | 0.949 |
-| Metal_q | Metal partial charge | e | 0.0774 | 0.979 |
-| Dipole_M | Dipole moment | Debye | 1.6209 | 0.606 |
-| Polarizability | Electronic polarizability | a.u. | 19.96 | 0.957 |
-| avg_ml_dist | Average M-L distance | Angstrom | 0.0455 | 0.835 |
+| HL_Gap | HOMO-LUMO gap | Ha | 0.0093 | 0.838 |
+| HOMO_Energy | Highest occupied MO | Ha | 0.0073 | 0.964 |
+| LUMO_Energy | Lowest unoccupied MO | Ha | 0.0084 | 0.949 |
+| Metal_q | Metal partial charge | e | 0.0763 | 0.980 |
+| Dipole_M | Dipole moment | Debye | 1.605 | 0.613 |
+| Polarizability | Electronic polarizability | a.u. | 19.41 | 0.958 |
+| avg_ml_dist | Average M-L distance | Angstrom | 0.0454 | 0.836 |
+
+Metrics are for the five selected checkpoints on the test set (10,097 of 10,099 complexes; JULMIO and SOQYUV do not rebuild with current RDKit and have blank predictions in `Result_MTL/test_predictions.csv`).
 
 ## Dataset
 
-Trained on the **tmQM dataset** — 86,665 transition metal complexes spanning 30 metals from the Cambridge Structural Database, with DFT-computed properties at the TPSSh/def2-SVP level.
+Trained on the **tmQM dataset** — 100,703 transition metal complexes spanning 30 metals from the Cambridge Structural Database, with DFT-computed properties at the TPSSh/def2-SVP level (the `group` column of `data/tmc_properties_with_geometry.csv` assigns each complex to a split).
+
+| Split | Complexes |
+|-------|-----------|
+| Training | 80,550 |
+| Validation | 10,054 |
+| Test | 10,099 |
+| Total | 100,703 |
+
+The splits are random and stratified by metal. The cross-validation models are trained on the training and validation complexes only; the test complexes are used for final evaluation and for the XAI analysis.
 
 **Reference**: Balcells, D. & Skjelstad, B.B. (2020). *J. Chem. Inf. Model.*, 60, 6135-6146. [DOI: 10.1021/acs.jcim.0c01041](https://doi.org/10.1021/acs.jcim.0c01041)
 
@@ -192,6 +215,20 @@ The scenario framework is validated by comparing prediction accuracy (MAE) acros
 | avg_ml_dist | 0.044 Å | — | — |
 
 For 5 of 7 properties, C+D predictions are 1.6–2.5x worse than A+B. The exception is Metal_q (*), where the inverted ratio reflects an inherent SMILES information bottleneck: metal charge depends on oxidation state, spin multiplicity, and 3D geometry — information not encoded in SMILES. Late transition metals (Pd, Pt, Au) show particularly high uncertainty for this property.
+
+## Provenance
+
+Values in this repository are recomputed from the released checkpoints and data files, and the tables list the file that produced each number. Where a value differs slightly from the printed paper, this repository is the reference version.
+
+| Item | Source |
+|------|--------|
+| Raw data | tmQM (Balcells and Skjelstad, 2020); processed by `preprocess_tmqm_full.py` into `data/tmc_properties_with_geometry.csv` |
+| Splits | `group` column of the CSV (training 80,550, validation 10,054, test 10,099) |
+| Energies | Hartree (HL_Gap, HOMO_Energy, LUMO_Energy) |
+| Test metrics | `final_eval.py` (five-model ensemble), summarised in `Result_MTL/ensemble_summary.json`; per-complex values in `Result_MTL/test_predictions.csv` |
+| XAI scenario analysis | `xai_multiproperty_comprehensive.py` on the 10,099 test complexes, written to `Result_MTL/xai_results_comprehensive/` |
+| Trust cutoffs | Ensemble CV below 0.10 and agreement of at least 0.70, fixed constants in `xai.py` |
+| Not included | Large graph files in `output/` are rebuilt by `prep_data.py` |
 
 ## Citation
 
