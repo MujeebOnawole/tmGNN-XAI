@@ -234,12 +234,19 @@ Values in this repository are recomputed from the released checkpoints and data 
 
 ## Citation
 
+Abdulmujeeb T. Onawole; tmGNN-XAI: An Explainable Graph Neural Network Tool for Predicting Electronic Properties of Transition Metal Complexes from SMILES. *J. Chem. Inf. Model.* 27 July 2026; 66 (14): 8059–8075. https://doi.org/10.1021/acs.jcim.6c01047
+
 ```bibtex
 @article{onawole2026tmgnn,
-  title={tmGNN-XAI: An Explainable Graph Neural Network Tool for Predicting
-         Properties of Transition Metal Complexes from SMILES},
-  author={Onawole, Abdulmujeeb T.},
-  year={2026}
+  title   = {tmGNN-XAI: An Explainable Graph Neural Network Tool for Predicting
+             Electronic Properties of Transition Metal Complexes from SMILES},
+  author  = {Onawole, Abdulmujeeb T.},
+  journal = {Journal of Chemical Information and Modeling},
+  volume  = {66},
+  number  = {14},
+  pages   = {8059--8075},
+  year    = {2026},
+  doi     = {10.1021/acs.jcim.6c01047}
 }
 ```
 
