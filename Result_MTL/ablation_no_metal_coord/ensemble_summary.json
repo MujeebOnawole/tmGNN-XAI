@@ -1,0 +1,69 @@
+{
+  "ensemble_size": 5,
+  "test_samples": 10099,
+  "mtl_mode": true,
+  "property_names": [
+    "HL_Gap",
+    "HOMO_Energy",
+    "LUMO_Energy",
+    "Metal_q",
+    "Dipole_M",
+    "Polarizability",
+    "avg_ml_dist"
+  ],
+  "HL_Gap": {
+    "mae": 0.009924382902681828,
+    "rmse": 0.0141117163002491,
+    "r2": 0.8232315182685852,
+    "unit": "Ha",
+    "n_samples": 10099
+  },
+  "HOMO_Energy": {
+    "mae": 0.007670853286981583,
+    "rmse": 0.010616501793265343,
+    "r2": 0.9616461992263794,
+    "unit": "Ha",
+    "n_samples": 10099
+  },
+  "LUMO_Energy": {
+    "mae": 0.00881232414394617,
+    "rmse": 0.012891793623566628,
+    "r2": 0.9452822804450989,
+    "unit": "Ha",
+    "n_samples": 10099
+  },
+  "Metal_q": {
+    "mae": 0.08433299511671066,
+    "rmse": 0.12022275477647781,
+    "r2": 0.9757971167564392,
+    "unit": "e",
+    "n_samples": 10099
+  },
+  "Dipole_M": {
+    "mae": 1.7032406330108643,
+    "rmse": 2.6050949096679688,
+    "r2": 0.5781099796295166,
+    "unit": "Debye",
+    "n_samples": 10099
+  },
+  "Polarizability": {
+    "mae": 21.79224967956543,
+    "rmse": 33.07626724243164,
+    "r2": 0.949226438999176,
+    "unit": "a.u.",
+    "n_samples": 10099
+  },
+  "avg_ml_dist": {
+    "mae": 0.04683934897184372,
+    "rmse": 0.06536168605089188,
+    "r2": 0.8267054557800293,
+    "unit": "\u00c5",
+    "n_samples": 10099
+  },
+  "physics_constraint": {
+    "constraint_mae": 0.00027496114489622414,
+    "constraint_max": 0.002193942666053772,
+    "satisfaction_rate": 1.0,
+    "tolerance_used": 0.01
+  }
+}

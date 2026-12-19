@@ -149,7 +149,6 @@ python xai_multiproperty_comprehensive.py --mode mtl --top_k 5 --split test --cu
 | `xai.py` | Base perturbation-based explainability |
 | `xai_multiproperty.py` | Multi-property XAI analysis |
 | `xai_multiproperty_comprehensive.py` | Comprehensive XAI with scenario framework and design rules |
-| `run_ablation.py` | Inference-time ablation: METAL_COORD → SINGLE edge swap |
 
 ## Results
 
@@ -164,26 +163,21 @@ Results from training are stored in `Result_MTL/`:
 
 ## Ablation Study: METAL_COORD Edge Type
 
-An inference-time ablation validates that the dedicated `METAL_COORD` edge type is critical. All coordination bond edges (type 3) are replaced with generic `SINGLE` edges (type 0) at inference — no retraining required.
+The ablation reported in the paper (Table 3) retrains the full ensemble from scratch with every dative metal-ligand bond encoded as a `SINGLE` bond at graph construction (in `build_data.py`, `Chem.rdchem.BondType.DATIVE` maps to `EDGE_TYPES['SINGLE']` instead of `EDGE_TYPES['METAL_COORD']`). The hyperparameters, splits and ensemble size are unchanged, and both ensembles are scored on the same 10,099-complex test set.
 
-**Result**: Removing METAL_COORD edges degrades every property, with MAE increases from +115% to +2,520%:
+**Result**: MAE rises for all seven properties, by 2.9% to 9.2%, and R² falls for all seven.
 
-| Property | Baseline MAE | Ablated MAE | MAE Increase | R² Baseline | R² Ablated |
-|----------|-------------|-------------|-------------|-------------|------------|
-| HL_Gap | 0.0115 Ha | 0.0383 Ha | +232% | 0.778 | -0.905 |
-| HOMO_Energy | 0.0090 Ha | 0.0379 Ha | +321% | 0.950 | -0.264 |
-| LUMO_Energy | 0.0098 Ha | 0.0483 Ha | +392% | 0.936 | -0.253 |
-| Metal_q | 0.104 e | 0.275 e | +164% | 0.963 | 0.763 |
-| Dipole_M | 1.84 Debye | 3.94 Debye | +115% | 0.552 | -0.720 |
-| Polarizability | 20.2 a.u. | 529.2 a.u. | +2,520% | 0.956 | -12.643 |
-| avg_ml_dist | 0.052 A | 0.137 A | +164% | 0.798 | -0.227 |
+| Property | Unit | MAE (full) | MAE (no METAL_COORD) | MAE change | R² (full) | R² (no METAL_COORD) | ΔR² |
+|---|---|---|---|---|---|---|---|
+| HOMO-LUMO Gap | Ha | 0.00934 | 0.00992 | +6.3% | 0.838 | 0.823 | -0.0143 |
+| HOMO Energy | Ha | 0.00736 | 0.00767 | +4.2% | 0.964 | 0.962 | -0.0023 |
+| LUMO Energy | Ha | 0.00836 | 0.00881 | +5.4% | 0.949 | 0.945 | -0.0037 |
+| Metal Charge | e | 0.07739 | 0.08433 | +9.0% | 0.979 | 0.976 | -0.0034 |
+| Dipole Moment | Debye | 1.62093 | 1.70324 | +5.1% | 0.606 | 0.578 | -0.0282 |
+| Polarizability | a.u. | 19.95682 | 21.79225 | +9.2% | 0.957 | 0.949 | -0.0074 |
+| Average M-L Distance | Angstrom | 0.0455 | 0.04684 | +2.9% | 0.835 | 0.827 | -0.0083 |
 
-METAL_COORD edges constitute only 13.8% of all edges but encode essential coordination chemistry information. The catastrophic degradation (5/7 properties drop to negative R²) confirms the model has learned distinct message-passing functions for dative bonds.
-
-Run the ablation:
-```bash
-python run_ablation.py
-```
+The comparison is in `Result_MTL/ablation_no_metal_coord/ablation_comparison.csv`, and the summary of the retrained ensemble is in `Result_MTL/ablation_no_metal_coord/ensemble_summary.json`.
 
 ## Explainability (XAI)
 

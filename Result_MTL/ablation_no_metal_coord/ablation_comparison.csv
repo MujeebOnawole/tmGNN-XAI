@@ -1,0 +1,8 @@
+property,unit,mae_full,mae_no_metal_coord,mae_change_pct,r2_full,r2_no_metal_coord,delta_r2
+HOMO-LUMO Gap,Ha,0.00934,0.00992,+6.3%,0.8376,0.8232,-0.0143
+HOMO Energy,Ha,0.00736,0.00767,+4.2%,0.964,0.9616,-0.0023
+LUMO Energy,Ha,0.00836,0.00881,+5.4%,0.949,0.9453,-0.0037
+Metal Charge,e,0.07739,0.08433,+9.0%,0.9792,0.9758,-0.0034
+Dipole Moment,Debye,1.62093,1.70324,+5.1%,0.6064,0.5781,-0.0282
+Polarizability,a.u.,19.95682,21.79225,+9.2%,0.9567,0.9492,-0.0074
+Average M-L Distance,Angstrom,0.0455,0.04684,+2.9%,0.835,0.8267,-0.0083
