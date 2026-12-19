@@ -302,7 +302,7 @@ def compute_physics_constraint_satisfaction(
     Args:
         predictions: Predictions array (N, num_properties)
         gap_idx, homo_idx, lumo_idx: Property indices
-        tolerance: Tolerance for "satisfied" (default 0.01 eV)
+        tolerance: Tolerance for "satisfied" (default 0.01 Ha)
 
     Returns:
         Dict with constraint metrics

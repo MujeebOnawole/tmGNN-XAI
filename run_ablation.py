@@ -32,7 +32,7 @@ from final_eval import load_ensemble
 
 PROPERTIES = ['HL_Gap', 'HOMO_Energy', 'LUMO_Energy', 'Metal_q',
               'Dipole_M', 'Polarizability', 'avg_ml_dist']
-UNITS = ['eV', 'eV', 'eV', 'e', 'Debye', 'a.u.', 'A']
+UNITS = ['Ha', 'Ha', 'Ha', 'e', 'Debye', 'a.u.', 'A']
 
 
 def build_test_graphs(csv_path, property_names):

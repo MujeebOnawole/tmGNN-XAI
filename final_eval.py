@@ -238,7 +238,7 @@ def evaluate_ensemble(config, top_k=5):
             gap_idx=0,  # HL_Gap
             homo_idx=1,  # HOMO_Energy
             lumo_idx=2,  # LUMO_Energy
-            tolerance=0.01,  # eV
+            tolerance=0.01,  # Ha
         )
         results['physics_constraint'] = physics_metrics
 
@@ -271,8 +271,8 @@ def evaluate_ensemble(config, top_k=5):
     if 'physics_constraint' in results:
         pc = results['physics_constraint']
         logger.info(f"\nPhysics Constraint (Gap = LUMO - HOMO):")
-        logger.info(f"  MAE: {pc['constraint_mae']:.4f} eV")
-        logger.info(f"  Satisfaction rate: {pc['satisfaction_rate']*100:.1f}% (tolerance: {pc['tolerance_used']} eV)")
+        logger.info(f"  MAE: {pc['constraint_mae']:.4f} Ha")
+        logger.info(f"  Satisfaction rate: {pc['satisfaction_rate']*100:.1f}% (tolerance: {pc['tolerance_used']} Ha)")
 
     return results
 

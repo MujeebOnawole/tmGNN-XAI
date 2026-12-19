@@ -396,7 +396,7 @@ def run_hyperparameter_search(config: Configuration, n_trials: int = 25):
     logger.info("HYPERPARAMETER SEARCH RESULTS")
     logger.info("="*60)
     logger.info(f"Best trial: {study.best_trial.number}")
-    logger.info(f"Best val MAE: {study.best_value:.4f} eV")
+    logger.info(f"Best val MAE: {study.best_value:.4f} Ha")
     logger.info(f"Best hyperparameters:")
     for key, value in study.best_params.items():
         logger.info(f"  {key}: {value}")

@@ -395,9 +395,9 @@ def main():
 
     # HL_Gap statistics
     logger.info(f"\nHOMO-LUMO Gap statistics:")
-    logger.info(f"  Mean: {df['HL_Gap'].mean():.3f} eV")
-    logger.info(f"  Std:  {df['HL_Gap'].std():.3f} eV")
-    logger.info(f"  Range: [{df['HL_Gap'].min():.3f}, {df['HL_Gap'].max():.3f}] eV")
+    logger.info(f"  Mean: {df['HL_Gap'].mean():.3f} Ha")
+    logger.info(f"  Std:  {df['HL_Gap'].std():.3f} Ha")
+    logger.info(f"  Range: [{df['HL_Gap'].min():.3f}, {df['HL_Gap'].max():.3f}] Ha")
 
     # Save to CSV
     output_path = os.path.join(args.output_dir, 'tmc_properties.csv')

@@ -58,9 +58,9 @@ logger = logging.getLogger(__name__)
 
 
 PROPERTY_UNITS = {
-    'HL_Gap': 'eV',
-    'HOMO_Energy': 'eV',
-    'LUMO_Energy': 'eV',
+    'HL_Gap': 'Ha',
+    'HOMO_Energy': 'Ha',
+    'LUMO_Energy': 'Ha',
     'Metal_q': 'e',
     'Dipole_M': 'Debye',
     'Polarizability': 'a.u.',

@@ -124,7 +124,7 @@ def train_model(config, max_epochs=200):
         scheduler.step(val_mae)
 
         if (epoch + 1) % 10 == 0:
-            logger.info(f"Epoch {epoch+1:3d} | Train Loss: {train_loss:.4f} | Val MAE: {val_mae:.4f} eV")
+            logger.info(f"Epoch {epoch+1:3d} | Train Loss: {train_loss:.4f} | Val MAE: {val_mae:.4f} Ha")
 
         if val_mae < best_val_mae:
             best_val_mae = val_mae
@@ -140,7 +140,7 @@ def train_model(config, max_epochs=200):
     ckpt_path = os.path.join(config.output_dir, 'model_checkpoint.pt')
     torch.save({'model_state_dict': best_state, 'val_mae': best_val_mae, 'hyperparameters': hp, 'node_feature_dim': node_feature_dim}, ckpt_path)
     logger.info(f"Model saved to {ckpt_path}")
-    logger.info(f"Best Val MAE: {best_val_mae:.4f} eV")
+    logger.info(f"Best Val MAE: {best_val_mae:.4f} Ha")
 
     return best_val_mae
 

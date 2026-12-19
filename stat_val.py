@@ -156,7 +156,7 @@ def train_fold(
         scheduler.step(primary_mae)
 
         if (epoch + 1) % 20 == 0:
-            logger.info(f"  Epoch {epoch+1:3d} | Train Loss: {train_loss:.4f} | Val MAE: {primary_mae:.4f} eV")
+            logger.info(f"  Epoch {epoch+1:3d} | Train Loss: {train_loss:.4f} | Val MAE: {primary_mae:.4f} Ha")
 
         # Early stopping based on primary property
         if primary_mae < best_val_mae:

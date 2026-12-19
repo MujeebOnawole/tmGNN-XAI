@@ -319,7 +319,7 @@ def prepare_data(config: Configuration, force_rebuild: bool = False) -> bool:
     logger.info("\nProperty statistics:")
     for prop in config.property_names:
         if prop in meta_df.columns:
-            logger.info(f"  {prop}: mean={meta_df[prop].mean():.4f} eV, std={meta_df[prop].std():.4f} eV")
+            logger.info(f"  {prop}: mean={meta_df[prop].mean():.4f} Ha, std={meta_df[prop].std():.4f} Ha")
 
     # Context feature statistics
     logger.info("\nContext feature coverage:")
